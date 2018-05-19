@@ -1,6 +1,6 @@
 ### PCB
 
-$git/PCB contains the board PCB built with *eagle*:
+gps-logger/PCB contains the board PCB built with *eagle*:
 
 ```bash
 eagle gps-logger/PCB/PCB.sch &
