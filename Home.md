@@ -2,12 +2,15 @@
 
 The idea behind this project is to have a portable GPS logger with low power consumption.
 
-[Check the PCB page to learn more about the custom board](PCB.md)
+[Check the PCB page to learn more about the custom board](https://github.com/gwbres/gps-logger/wiki/PCB)
+
 
 ***
 **Graphical User Interface**
 
-$git/python/gui.py is a Graphical User Interface to control the module over USB or manipulate GPS data.
+gps-logger/python/gui.py is a Graphical User Interface to control the module over USB or manipulate GPS data.
+
+![](https://github.com/gwbres/gps-logger/tree/master/tests/GUI1.png)
 
 To run the GUI you need a Python 3 interpreter with the following packages:
 
@@ -18,7 +21,7 @@ To run the GUI you need a Python 3 interpreter with the following packages:
 To fully take advantage of it, you need to clone the following git repository within the python subfolder:
 
 ```bash
-cd $git/python
+cd gps-logger/python
 git clone https://github.com/eyllanesc/qMap
 ```
 
@@ -38,7 +41,7 @@ A GPS track can be built from four types of files:
 Use the console to call and use the API.
 
 ***
-** API **
+**API**
 
 The API is made of three objects:
 
