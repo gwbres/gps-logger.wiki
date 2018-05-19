@@ -9,10 +9,15 @@ eagle gps-logger/PCB/PCB.sch &
 Board to control the GPS module with
 an MSP430 and two push buttons.
 
-![](https://github.com/gwbres/gps-logger/tree/master/PCB/top-bottom.png)
+![](https://github.com/gwbres/gps-logger/blob/master/PCB/top-bottom.png)
 
 ***
 
 **Power consumption:**
 
 the GPS receivers draws about _20 mA_, and the MSP430 about _1 µA_ most of the time (LPM3 hibernation mode) so the estimated overall consumption is 20 mA. With generic 900 mAh batteries I can theoretically keep it running for 45 hours.
+
+***
+**Prototyping board**
+
+![](https://github.com/gwbres/gps-logger/blob/master/tests/proto-board1.png)
