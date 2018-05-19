@@ -2,52 +2,93 @@
 
 The idea behind this project is to have a portable GPS logger with low power consumption.
 
+[Check the PCB page to learn more about the custom board](PCB.md)
 
 ***
-**Power consumption:**
+**Graphical User Interface**
 
-the GPS receivers draws about _20 mA_, and the MSP430 about _100 µA_ most of the time (LPM0 mode) so the overall estimate is 20.1 mA. I use generic 900 mA rechargeable batteries (AAA) to power the prototype board at the moment which means I could theoretically keep it running for 45 hours, 36 hours with a 20% underestimation. 
+$git/python/gui.py is a Graphical User Interface to control the module over USB or manipulate GPS data.
 
-***
-**Software toolkit**
+To run the GUI you need a Python 3 interpreter with the following packages:
 
-python/tools.py and associated objets help you manipulate GPS receivers & GPS data.
++ PyQt5
++ Pyqtgraph
++ Pyserial
 
-The script helps me control the GPS receiver when connected to my host computer with an USB/serial connection:
+To fully take advantage of it, you need to clone the following git repository within the python subfolder:
 
 ```bash
-./python/tools.py --port=/dev/ttyUSB0 --status
-./python/tools.py --port=/dev/ttyUSB0 --start-logging
+cd $git/python
+git clone https://github.com/eyllanesc/qMap
 ```
 
-Two main objects are here to manipulate GPS data, a Waypoint which is made of Latitude/Longitude coordinates & optional timestamp:
+otherwise you will not be able to visualize the GPS track on the map.
+
+Use 'File->Import' to import one or several GPS tracks. The map allows you to visualize the waypoints
+and other informations are also provided like instantaneous speed or elevation gain throughout the
+track.
+
+A GPS track can be built from four types of files:
+
++ an NMEA (.nmea) log file
++ a KML (.kml) log file
++ a GPX (.gpx) log file
++ a LOCUS (.locus) log file (from PMTK/GPS receiver)
+
+Use the console to call and use the API.
+
+***
+** API **
+
+The API is made of three objects:
+
++ Waypoint.py is a GPS waypoint with optional timestamp
++ GPSTrack.py is a list of waypoints
++ PMTK.py to optionnaly control the module over USB/serial
+
+GPS Waypoints can be manipulated individually:
 
 ```python
-wp = Waypoint(lon=76.0123, lat=-6.42) # in decimal degrees
-print(wp) # converted back to 'ddmm.ssss' format/GPS format
-print(wp.toDMS()) # D°M'S" format for both Lat&Lon
-print(wp.distance(Waypoint(lon=75.0123, lat=-5.02))) # distance between two waypoints
+wp1 = Waypoint(latDeg=6.3,lonDeg=70.0)
+wp2 = Waypoint(latDeg=6.1,longDeg=71.3)
+fd = open("log.nmea","r")
+wp3 = Waypoint(nmea=fd.readline())
 
-fd = open("raw.nmea","r")
-wp = Waypoint(nmea=fd.realine()) # build from NMEA log
-wp = Waypoint(kml=fd.readline()) # build from KML/CSV log
+print(wp1)
+print(wp1.toDMS()) # D°M'S" format for both lat/lon
+print(wp1.distance(wp2))
 ```
 
-and a GPS track, which is a list of Waypoints:
+A GPS Track is made of several waypoints, it
+can be built from an NMEA, a KML, a GPX log
+or from individual waypoints:
 
 ```python
-track = GPSTrack("raw.nmea")
+track = GPSTrack("log.kml")
+track = GPSTrack("log.nmea")
+track = GPSTrack([wp1,wp2,wp3])
 print(track)
-track.toKML("raw.kml") # write into KML file
-track.toGPX("raw.gpx") # GPX file
-print(track.totalDistance()) # total distance covert on track
-track.drawOnMap() # displays GPS track on map using geoplotlib
+print(len(track))
+print(track.totalDistance())
+print(track.evelationProfile())
+print(track[1].distance(track[0]))
+track.append(wp1)
+track.append([wp1,wp2))
 ```
-![](https://github.com/gwbres/gps-logger/blob/master/tests/test1.png)
+
+A GPS track can be dumped into a KML (Google Earth) or a GPX log (Open Street Map):
 
 ```python
-track.drawOnMap(elevationProfile=True) # display elevation profile too
+track.toKML('track1.kml')
+track.toGPX('track1.gpx')
 ```
 
-![](https://github.com/gwbres/gps-logger/blob/master/tests/profile1.png)
+The PMTK object controls the GPS receiver through USB/serial:
 
+```python
+GPS = PMTK("/dev/ttyUSB0")
+print(GPS.status()) # status+flash usage
+GPS.startLogger() # kick start from host
+GPS.setNMEAMode("RMC-GGA") # $RMC & $GGA only
+GPS.setNMEARate('100mHz')
+```
