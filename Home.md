@@ -10,7 +10,7 @@ The idea behind this project is to have a portable GPS logger with low power con
 
 gps-logger/python/gui.py is a Graphical User Interface to control the module over USB or manipulate GPS data.
 
-![](https://github.com/gwbres/gps-logger/tree/master/tests/GUI1.png)
+![](https://github.com/gwbres/gps-logger/blob/master/tests/GUI1.png)
 
 To run the GUI you need a Python 3 interpreter with the following packages:
 
