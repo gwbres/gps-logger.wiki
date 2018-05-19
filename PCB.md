@@ -21,3 +21,9 @@ the GPS receivers draws about _20 mA_, and the MSP430 about _1 µA_ most of the 
 **Prototyping board**
 
 ![](https://github.com/gwbres/gps-logger/blob/master/tests/proto-board1.png)
+
+I used this board to test the code & and the programming interface. The LED is ON when the user just pressed a button and the module does not accept any new input (busy/debouncing). Embedded functionalities are:
+
++ Start logger
++ Stop logger
++ Erase internal flash
