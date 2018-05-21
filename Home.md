@@ -10,7 +10,7 @@ The idea behind this project is to have a portable GPS logger with low power con
 
 gps-logger/python/gui.py is a Graphical User Interface to control the module over USB or manipulate GPS data.
 
-![](https://github.com/gwbres/gps-logger/blob/master/tests/GUI1.png)
+<img src=https://github.com/gwbres/gps-logger/blob/master/tests/gui2.png width="750" height="550"></img>
 
 To run the GUI you need a Python 3 interpreter with the following packages:
 
@@ -30,6 +30,8 @@ otherwise you will not be able to visualize the GPS track on the map.
 Use 'File->Import' to import one or several GPS tracks. The map allows you to visualize the waypoints
 and other informations are also provided like instantaneous speed or elevation gain throughout the
 track.
+
+<img src=https://github.com/gwbres/gps-logger/blob/master/tests/gui3.png width="750" height="550"></img>
 
 A GPS track can be built from four types of files:
 
