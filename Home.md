@@ -78,7 +78,7 @@ print(track.totalDistance())
 print(track.evelationProfile())
 print(track[1].distance(track[0]))
 track.append(wp1)
-track.append([wp1,wp2))
+track.append([wp1,wp2])
 ```
 
 A GPS track can be dumped into a KML (Google Earth) or a GPX log (Open Street Map):
